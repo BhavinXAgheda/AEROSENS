@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --glow-primary: #a57aff;
+  --glow-secondary: #5e43f3;
+}
+
+@layer base {
+  body {
+    @apply bg-trading-primary text-trading-text antialiased font-sans;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(165, 122, 255, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 100% 0%, rgba(94, 67, 243, 0.1) 0%, transparent 30%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-trading-accent/20 rounded-full hover:bg-trading-accent/50 transition-colors backdrop-blur-sm;
+}
+
+/* Liquid Glass Utilities */
+@layer components {
+
+  /* Main Container Style */
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-glass relative overflow-hidden transition-all duration-300;
+  }
+
+  .glass-panel::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(165, 122, 255, 0.08), transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .glass-panel:hover::before {
+    opacity: 1;
+  }
+
+  /* Glowing Border */
+  .glow-border {
+    position: relative;
+    border: 1px solid rgba(165, 122, 255, 0.2);
+    box-shadow: 0 0 15px rgba(165, 122, 255, 0.1), inset 0 0 20px rgba(165, 122, 255, 0.05);
+  }
+
+  /* Stronger Card Style */
+  .glass-card {
+    @apply bg-gradient-to-br from-white/[0.05] to-transparent backdrop-blur-md border border-white/[0.1] shadow-lg rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-trading-accent/40 shadow-glow translate-y-[-2px] bg-white/[0.07];
+  }
+
+  /* Text Effects */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(165, 122, 255, 0.6);
+  }
+
+  .text-glow-subtle {
+    text-shadow: 0 0 10px rgba(165, 122, 255, 0.3);
+  }
+
+  /* Animations */
+  .animate-shimmer-bg {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(165, 122, 255, 0.1) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+}
+
+/* Hide Unicorn Studio Branding */
+a[href*="unicorn.studio"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
